@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>OpsPulse MVP</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='/styles.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <div>
+            <h1>OpsPulse</h1>
+            <p>Pipeline operations diagnostics and runbook guidance MVP</p>
+        </div>
+        <nav>
+            <a href="/">Dashboard</a>
+            <a href="/health">Health</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <p>MVP prototype using fictional seed data. No real client, production, or personal data is included.</p>
+    </footer>
+</body>
+</html>

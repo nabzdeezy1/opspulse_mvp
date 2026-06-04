@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero">
+    <h2>Runbook Guidance: {{ pipeline.name }}</h2>
+    <p>
+        This generated runbook provides a repeatable triage checklist.
+        The aim is to make operational support more consistent and easier for new engineers to follow.
+    </p>
+</section>
+
+<article class="panel">
+    <h3>Immediate checks</h3>
+    <ol>
+        {% for item in runbook.immediate_checks %}
+        <li>{{ item }}</li>
+        {% endfor %}
+    </ol>
+
+    <h3>Remediation steps</h3>
+    <ol>
+        {% for item in runbook.remediation_steps %}
+        <li>{{ item }}</li>
+        {% endfor %}
+    </ol>
+
+    <h3>Escalation triggers</h3>
+    <ul>
+        {% for item in runbook.escalation_triggers %}
+        <li>{{ item }}</li>
+        {% endfor %}
+    </ul>
+
+    <h3>Evidence to capture</h3>
+    <ul>
+        {% for item in runbook.evidence_to_capture %}
+        <li>{{ item }}</li>
+        {% endfor %}
+    </ul>
+
+    <div class="actions">
+        <a class="button" href="/pipelines/{{ pipeline.id }}/summary">Back to summary</a>
+        <a class="button secondary" href="/">Back to dashboard</a>
+    </div>
+</article>
+{% endblock %}

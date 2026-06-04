@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero">
+    <h2>Incident Summary: {{ pipeline.name }}</h2>
+    <p>
+        The summary standardises evidence capture and recommended next steps.
+        This reduces reliance on informal knowledge scattered across messages, tickets and historic notes.
+    </p>
+</section>
+
+<article class="panel">
+    <h3>Summary</h3>
+    <p><strong>Status:</strong> {{ summary.status }}</p>
+    <p><strong>Priority:</strong> {{ summary.priority }}</p>
+    <p><strong>Suspected cause:</strong> {{ summary.suspected_cause }}</p>
+
+    <h3>Evidence captured</h3>
+    <ul>
+        {% for item in summary.evidence %}
+        <li>{{ item }}</li>
+        {% endfor %}
+    </ul>
+
+    <h3>Recommended next steps</h3>
+    <ol>
+        {% for step in summary.recommended_steps %}
+        <li>{{ step }}</li>
+        {% endfor %}
+    </ol>
+
+    <div class="actions">
+        <a class="button" href="/pipelines/{{ pipeline.id }}/runbook">Open runbook guidance</a>
+        <a class="button secondary" href="/">Back to dashboard</a>
+    </div>
+</article>
+{% endblock %}

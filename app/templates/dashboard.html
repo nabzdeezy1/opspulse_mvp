@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero">
+    <h2>Pipeline Health Dashboard</h2>
+    <p>
+        This dashboard consolidates selected operational signals into one view.
+        It is designed to reduce early triage effort by making status, row count variance,
+        recent changes and recommended actions easier to find.
+    </p>
+</section>
+
+<section class="grid">
+    {% for item in items %}
+    {% set p = item.pipeline %}
+    <article class="card status-{{ p.status | lower }}">
+        <div class="card-top">
+            <h3>{{ p.name }}</h3>
+            <span class="status">{{ p.status }}</span>
+        </div>
+        <dl>
+            <dt>Owner</dt>
+            <dd>{{ p.owner }}</dd>
+            <dt>Last run</dt>
+            <dd>{{ p.last_run }}</dd>
+            <dt>Row count</dt>
+            <dd>{{ "{:,}".format(p.row_count) }} / expected {{ "{:,}".format(p.expected_row_count) }}</dd>
+            <dt>Variance</dt>
+            <dd>{{ item.variance }}%</dd>
+            <dt>Failed checks</dt>
+            <dd>{{ p.failed_checks }}</dd>
+            <dt>Recent change</dt>
+            <dd>{{ p.recent_change }}</dd>
+        </dl>
+        <div class="actions">
+            <a class="button" href="/pipelines/{{ p.id }}/summary">Incident summary</a>
+            <a class="button secondary" href="/pipelines/{{ p.id }}/runbook">Runbook</a>
+        </div>
+    </article>
+    {% endfor %}
+</section>
+{% endblock %}
